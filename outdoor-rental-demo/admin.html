@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUTDOOR RENTAL — Admin Dashboard</title>
+  <meta name="description" content="Admin dashboard for OUTDOOR RENTAL — manage gear inventory and microblog posts (demo only)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ============================================================
+       DASHBOARD — sidebar layout (login is on ./login.html)
+       ============================================================ -->
+  <section class="admin-shell" id="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" aria-label="Dashboard navigation">
+      <a class="brand brand-sidebar" href="./index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 6l4 7 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="17.5" cy="4.8" r="1.8" fill="#E8501F"/></svg>
+        <span class="brand-text">Outdoor Rental</span>
+      </a>
+      <p class="sidebar-eyebrow">Admin</p>
+
+      <nav class="sidebar-nav" role="tablist">
+        <button class="sidebar-item active" role="tab" data-tab="products" id="tab-products">
+          <span class="si-icon" aria-hidden="true">01</span>
+          <span class="si-label">Products</span>
+        </button>
+        <button class="sidebar-item" role="tab" data-tab="posts" id="tab-posts">
+          <span class="si-icon" aria-hidden="true">02</span>
+          <span class="si-label">Microblog Posts</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-foot">
+        <button class="sidebar-link" id="restoreSeedBtn">
+          <span class="si-icon" aria-hidden="true">&#8635;</span>
+          <span class="si-label">Restore demo data</span>
+        </button>
+        <a class="sidebar-link" href="./index.html">
+          <span class="si-icon" aria-hidden="true">←</span>
+          <span class="si-label">Back to site</span>
+        </a>
+        <button class="sidebar-link sidebar-logout" id="logoutBtn2">
+          <span class="si-icon" aria-hidden="true">&#8599;</span>
+          <span class="si-label">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="admin-main-col">
+      <header class="admin-topbar">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h2 class="section-heading" id="dashboardTitle">Manage gear &amp; posts</h2>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-secondary" id="logoutBtn" hidden>Logout</button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- ===== Overview strip ===== -->
+        <section class="stat-strip" aria-label="Overview">
+          <div class="stat"><span class="stat-k">Products</span><strong class="stat-v" id="statProducts">0</strong><span class="stat-s" id="statCats">0 categories</span></div>
+          <div class="stat"><span class="stat-k">Units on shelf</span><strong class="stat-v" id="statUnits">0</strong><span class="stat-s" id="statLow">0 low stock</span></div>
+          <div class="stat"><span class="stat-k">Avg. day rate</span><strong class="stat-v" id="statRate">$0</strong><span class="stat-s" id="statDeposit">avg. deposit $0</span></div>
+          <div class="stat"><span class="stat-k">Field notes</span><strong class="stat-v" id="statPosts">0</strong><span class="stat-s">published posts</span></div>
+        </section>
+
+        <!-- ===== Products pane ===== -->
+        <div class="tab-pane" id="pane-products" role="tabpanel">
+          <div class="pane-head">
+            <h3>Rental inventory</h3>
+            <div class="pane-controls">
+              <input type="search" id="adminProdSearch" placeholder="Search products…" />
+              <select id="adminProdCat">
+                <option value="all">All categories</option>
+              </select>
+              <button class="btn btn-primary" id="newProductBtn">+ New product</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table data-products">
+              <colgroup><col style="width:34%"><col style="width:18%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:15%"></colgroup>
+              <thead>
+                <tr>
+                  <th>Item</th><th>Category</th><th class="num">Rate / day</th>
+                  <th class="num">Stock</th><th class="num">Deposit</th><th class="act">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProdBody"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="adminProdEmpty" hidden>No products match.</p>
+        </div>
+
+        <!-- ===== Posts pane ===== -->
+        <div class="tab-pane" id="pane-posts" role="tabpanel" hidden>
+          <div class="pane-head">
+            <h3>Microblog posts</h3>
+            <div class="pane-controls">
+              <input type="search" id="adminPostSearch" placeholder="Search posts…" />
+              <button class="btn btn-primary" id="newPostBtn">+ New post</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table data-posts">
+              <colgroup><col style="width:44%"><col style="width:14%"><col style="width:16%"><col style="width:13%"><col style="width:13%"></colgroup>
+              <thead>
+                <tr>
+                  <th>Title</th><th>Tag</th><th>Author</th>
+                  <th>Date</th><th class="act">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminPostBody"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="adminPostEmpty" hidden>No posts match.</p>
+        </div>
+      </main>
+
+      <!-- DASHBOARD FOOTER -->
+      <footer class="admin-footer">
+        <div class="admin-footer-inner">
+          <div>
+            <p class="brand-text foot-brand">Outdoor Rental</p>
+            <p class="muted">
+              Demo admin dashboard · data lives in your browser's
+              <code>localStorage</code> only.
+            </p>
+          </div>
+          <div class="admin-footer-meta">
+            <p class="muted">
+              <a href="./index.html">Public site</a> ·
+              <a href="#" id="footerResetLink">Reset demo data</a> ·
+              <a href="#" id="footerLogoutLink">Logout</a>
+            </p>
+            <p class="muted">© <span id="year"></span> OUTDOOR RENTAL — demo build.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============== PRODUCT EDITOR MODAL ============== -->
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-panel modal-form-panel">
+      <header class="modal-head">
+        <h3 id="productModalTitle">New product</h3>
+        <button class="icon-btn" id="productClose" aria-label="Close">×</button>
+      </header>
+      <form id="productForm" class="admin-form modal-form">
+        <input type="hidden" id="productId" />
+        <label class="field">
+          <span>Name</span>
+          <input type="text" id="productName" required />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Category</span>
+            <select id="productCategory" required></select>
+          </label>
+          <label class="field">
+            <span>Icon / emoji</span>
+            <input type="text" id="productIcon" maxlength="4" placeholder="⛺" />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Rate per day ($)</span>
+            <input type="number" id="productPrice" min="0" step="0.5" required />
+          </label>
+          <label class="field">
+            <span>Stock</span>
+            <input type="number" id="productStock" min="0" step="1" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>Deposit ($)</span>
+          <input type="number" id="productDeposit" min="0" step="0.5" required />
+        </label>
+        <label class="field">
+          <span>Image URL (optional)</span>
+          <input type="url" id="productImage" placeholder="https://…" />
+        </label>
+        <label class="field">
+          <span>Short specs / description</span>
+          <textarea id="productSpecs" rows="3"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="productCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============== POST EDITOR MODAL ============== -->
+  <div class="modal" id="postModal" aria-hidden="true">
+    <div class="modal-panel modal-form-panel">
+      <header class="modal-head">
+        <h3 id="postModalTitle">New post</h3>
+        <button class="icon-btn" id="postClose" aria-label="Close">×</button>
+      </header>
+      <form id="postForm" class="admin-form modal-form">
+        <input type="hidden" id="postId" />
+        <label class="field">
+          <span>Title</span>
+          <input type="text" id="postTitle" required />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Tag / category</span>
+            <input type="text" id="postTag" placeholder="Trail Report" required />
+          </label>
+          <label class="field">
+            <span>Author</span>
+            <input type="text" id="postAuthor" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>Date</span>
+          <input type="date" id="postDate" required />
+        </label>
+        <label class="field">
+          <span>Summary (1–2 sentences)</span>
+          <textarea id="postSummary" rows="2" required></textarea>
+        </label>
+        <label class="field">
+          <span>Full body (Markdown paragraphs ok)</span>
+          <textarea id="postBody" rows="8" required></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="postCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============== CONFIRM MODAL ============== -->
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-panel modal-confirm">
+      <header class="modal-head">
+        <h3 id="confirmTitle">Confirm</h3>
+      </header>
+      <p id="confirmMessage" class="muted">Are you sure?</p>
+      <div class="form-actions">
+        <button class="btn btn-secondary" id="confirmCancel">Cancel</button>
+        <button class="btn btn-primary" id="confirmOk">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== TOAST ============== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outdoor Rental — Inspected trail gear by the day or week</title>
+  <meta name="description" content="OUTDOOR RENTAL — inspected trail-ready gear for flexible rental durations. Tents, packs, sleeping systems, lighting, cooking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <!-- Three.js from CDN, single script tag (no npm) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+</head>
+<body>
+  <!-- =========================== NAV =========================== -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 6l4 7 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="17.5" cy="4.8" r="1.8" fill="#E8501F"/></svg>
+        <span class="brand-text">Outdoor Rental</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#gear">Gear</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#updates">Notes</a>
+        <a href="#visit">Visit</a>
+        <a href="./login.html" class="nav-admin">Admin Portal</a>
+      </nav>
+      <button class="btn btn-primary cart-btn" id="cartBtn" aria-label="Open booking summary">
+        Booking <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================== HERO =========================== -->
+    <section class="hero">
+      <div class="hero-canvas-wrap" aria-hidden="true">
+        <canvas id="terrainCanvas"></canvas>
+      </div>
+      <div class="hero-content">
+        <p class="hero-coords"><span>44°03′ N&ensp;121°18′ W</span><span>Elev. 3,640 ft</span><span>Trailhead Station, OR</span></p>
+        <h1 class="display">Gear for the trail.<br /><em>Back by Sunday.</em></h1>
+        <div class="hero-row">
+          <p class="lead">
+            Tents, packs, bags, stoves and lamps, inspected by hand and rented by the
+            day or the week. Pick up the afternoon before, return by 6&nbsp;PM on your
+            last day.
+          </p>
+          <div class="hero-ctas">
+            <a href="#gear" class="btn btn-primary">Browse gear</a>
+            <a href="#about" class="btn btn-ghost">How rentals work</a>
+          </div>
+        </div>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>120+</dt><dd>items in rotation</dd></div>
+        <div><dt>2&times;</dt><dd>inspections per rental</dd></div>
+        <div><dt>Day 4</dt><dd>weekly rate kicks in</dd></div>
+        <div><dt>5 PM</dt><dd>same-day pickup cutoff</dd></div>
+      </dl>
+    </section>
+
+    <!-- =========================== ABOUT =========================== -->
+    <section class="section" id="about">
+      <div class="section-inner">
+        <header class="section-head">
+          <p class="eyebrow"><span class="sec-num">01</span>About</p>
+          <h2 class="section-heading">We check every piece twice, before it leaves and when it comes back.</h2>
+          <p class="section-lead">
+            Nothing goes out the door unchecked. If a piece shows wear, we retire it
+            instead of renting it one more time.
+          </p>
+        </header>
+
+        <div class="panel-grid">
+          <article class="panel">
+            <span class="panel-no">01</span>
+            <h3>Inspection Standards</h3>
+            <p>
+              Each tent is pitched, seam-sealed, and zippers cycled before it goes out.
+              Packs are load-tested. Sleeping bags are laundered and loft-checked. Lighting
+              and navigation units are battery-tested and paired with fresh cells.
+            </p>
+          </article>
+          <article class="panel">
+            <span class="panel-no">02</span>
+            <h3>Trail Readiness</h3>
+            <p>
+              We won’t rent a piece we wouldn’t carry ourselves. If a forecast looks
+              marginal for your route, we’ll suggest an upgrade at no extra cost so the
+              gear matches the conditions you’ll actually meet.
+            </p>
+          </article>
+          <article class="panel">
+            <span class="panel-no">03</span>
+            <h3>Flexible Durations</h3>
+            <p>
+              Rent by the day, weekend, or week. Weekly rates discount automatically after
+              the fourth day. Need a longer trip? Ask us about extended rentals up to 30
+              days.
+            </p>
+          </article>
+          <article class="panel">
+            <span class="panel-no">04</span>
+            <h3>Pickup &amp; Return</h3>
+            <p>
+              Pick up in-store the afternoon before your trip at no charge. Return by 6 PM
+              on your end date. Late returns are prorated, never penalized — we’d rather
+              you be safe off the trail.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== GEAR SHOWCASE =========================== -->
+    <section class="section section-surface" id="gear">
+      <div class="section-inner">
+        <header class="section-head">
+          <p class="eyebrow"><span class="sec-num">02</span>Inventory</p>
+          <h2 class="section-heading">What’s on the shelf.</h2>
+          <p class="section-lead">
+            Filter by category, search by name, or sort by rate. Add items to a booking
+            to see a total with deposit. Nothing is charged here.
+          </p>
+        </header>
+
+        <div class="gear-controls">
+          <div class="control-row">
+            <label class="field">
+              <span>Search</span>
+              <input type="search" id="gearSearch" placeholder="Tent, stove, headlamp…" />
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <select id="gearCategory">
+                <option value="all">All categories</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Sort</span>
+              <select id="gearSort">
+                <option value="name-asc">Name (A–Z)</option>
+                <option value="name-desc">Name (Z–A)</option>
+                <option value="price-asc">Rate (low → high)</option>
+                <option value="price-desc">Rate (high → low)</option>
+                <option value="stock-desc">Stock (high → low)</option>
+              </select>
+            </label>
+            <button class="btn btn-secondary" id="gearReset">Reset</button>
+          </div>
+        </div>
+
+        <div class="gear-grid" id="gearGrid">
+          <!-- gear cards injected by JS -->
+        </div>
+        <p class="empty-state" id="gearEmpty" hidden>No gear matches your filters.</p>
+      </div>
+    </section>
+
+    <!-- =========================== REVIEWS =========================== -->
+    <section class="section" id="reviews">
+      <div class="section-inner">
+        <header class="section-head">
+          <p class="eyebrow"><span class="sec-num">03</span>Renter reviews</p>
+          <h2 class="section-heading">Returned dirty, rated clean.</h2>
+          <p class="section-lead">What people wrote after bringing the gear back. Sample reviews for this demo.</p>
+        </header>
+
+        <div class="reviews-layout">
+          <aside class="rating-card" aria-label="Rating summary">
+            <p class="rating-big">4.9<span>/5</span></p>
+            <p class="review-stars" aria-hidden="true">★★★★★</p>
+            <p class="rating-count">212 reviews · 96% would rent again</p>
+            <ul class="rating-bars">
+              <li><span>5</span><i style="--w:88%"></i><em>187</em></li>
+              <li><span>4</span><i style="--w:9%"></i><em>19</em></li>
+              <li><span>3</span><i style="--w:2%"></i><em>4</em></li>
+              <li><span>2</span><i style="--w:1%"></i><em>1</em></li>
+              <li><span>1</span><i style="--w:0.5%"></i><em>1</em></li>
+            </ul>
+          </aside>
+          <div class="reviews-grid">
+          <article class="review review-dark">
+            <p class="review-stars" aria-label="5 out of 5">★★★★★</p>
+            <blockquote>Picked the tent up Friday afternoon, pitched it in the dark with a headlamp they’d already tested, and it didn’t leak a drop in two nights of rain.</blockquote>
+            <footer>
+              <span class="avatar" aria-hidden="true">DR</span>
+              <div><strong>Dana R.</strong><span>Trailhead 2-Person Tent · 3 days</span></div>
+              <time>Nov 2026</time>
+            </footer>
+          </article>
+          <article class="review">
+            <p class="review-stars" aria-label="5 out of 5">★★★★★</p>
+            <blockquote>They talked me out of the 65L for a weekend trip and handed me the day pack instead. Better call. Hipbelt was clean and the rain cover was in the pocket.</blockquote>
+            <footer>
+              <span class="avatar" aria-hidden="true">MT</span>
+              <div><strong>Marcus T.</strong><span>Ridge 45L Day Pack · 2 days</span></div>
+              <time>Oct 2026</time>
+            </footer>
+          </article>
+          <article class="review">
+            <p class="review-stars" aria-label="4 out of 5">★★★★☆</p>
+            <blockquote>Bag was fluffy and smelled like laundry, not a closet. Only note: the stuff sack is tight to repack at 5 a.m. Would rent again.</blockquote>
+            <footer>
+              <span class="avatar" aria-hidden="true">PS</span>
+              <div><strong>Priya S.</strong><span>Helix 15°F Down Bag · 4 days</span></div>
+              <time>Oct 2026</time>
+            </footer>
+          </article>
+          <article class="review">
+            <p class="review-stars" aria-label="5 out of 5">★★★★★</p>
+            <blockquote>Stove lit first click, boiled a litre faster than the box said. Returned it at 5:40 and nobody blinked at the clock.</blockquote>
+            <footer>
+              <span class="avatar" aria-hidden="true">JW</span>
+              <div><strong>Jonas W.</strong><span>PocketRocket Stove Kit · 1 day</span></div>
+              <time>Sep 2026</time>
+            </footer>
+          </article>
+          <article class="review">
+            <p class="review-stars" aria-label="5 out of 5">★★★★★</p>
+            <blockquote>We rent a bivy every September for the ridge traverse. Seams are always taped fresh and the counter staff actually ask about the forecast.</blockquote>
+            <footer>
+              <span class="avatar" aria-hidden="true">EK</span>
+              <div><strong>Elena K.</strong><span>Solo Bivy Shelter · 3 days</span></div>
+              <time>Sep 2026</time>
+            </footer>
+          </article>
+          <article class="review">
+            <p class="review-stars" aria-label="4 out of 5">★★★★☆</p>
+            <blockquote>Booked online, paid the deposit in store, out the door in ten minutes. Compass came with a lanyard and a laminated declination card.</blockquote>
+            <footer>
+              <span class="avatar" aria-hidden="true">TB</span>
+              <div><strong>Tom B.</strong><span>Trail Compass GP-2 · 5 days</span></div>
+              <time>Aug 2026</time>
+            </footer>
+          </article>
+          <article class="review">
+            <p class="review-stars" aria-label="5 out of 5">★★★★★</p>
+            <blockquote>Rented the lantern and a sleeping pad for a car-camping weekend with the kids. Everything was clean, and they threw in a spare set of batteries.</blockquote>
+            <footer>
+              <span class="avatar" aria-hidden="true">AM</span>
+              <div><strong>Aisha M.</strong><span>Compact Camp Lantern · 2 days</span></div>
+              <time>Aug 2026</time>
+            </footer>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== MICROBLOG =========================== -->
+    <section class="section" id="updates">
+      <div class="section-inner">
+        <header class="section-head">
+          <p class="eyebrow"><span class="sec-num">04</span>Field notes</p>
+          <h2 class="section-heading">Trail reports and shop notes.</h2>
+          <p class="section-lead">
+            Written by the people behind the counter. Open any note to read it.
+          </p>
+        </header>
+        <div class="blog-grid" id="blogGrid">
+          <!-- posts injected by JS -->
+        </div>
+        <p class="empty-state" id="blogEmpty" hidden>No posts available.</p>
+      </div>
+    </section>
+    <!-- =========================== VISIT / MINIMAP =========================== -->
+    <section class="section section-surface" id="visit">
+      <div class="section-inner">
+        <header class="section-head">
+          <p class="eyebrow"><span class="sec-num">05</span>Find the shop</p>
+          <h2 class="section-heading">Ten minutes from the trailhead.</h2>
+          <p class="section-lead">Illustrated map, not to scale. Park behind the shop, pickup is the side door on Pine Hollow Road.</p>
+        </header>
+
+        <div class="minimap">
+          <svg viewBox="0 0 1200 480" role="img" aria-label="Illustrated map showing the shop on Pine Hollow Road near the Cedar Ridge trailhead" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="mmGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-opacity=".08"/>
+              </pattern>
+            </defs>
+            <rect width="1200" height="480" class="mm-bg"/>
+            <rect width="1200" height="480" fill="url(#mmGrid)"/>
+
+            <!-- contours -->
+            <g class="mm-contour" fill="none">
+              <ellipse cx="930" cy="140" rx="60" ry="34" transform="rotate(-14 930 140)"/>
+              <ellipse cx="930" cy="140" rx="110" ry="64" transform="rotate(-14 930 140)"/>
+              <ellipse cx="930" cy="140" rx="165" ry="96" transform="rotate(-14 930 140)"/>
+              <ellipse cx="930" cy="140" rx="225" ry="130" transform="rotate(-14 930 140)"/>
+              <ellipse cx="930" cy="140" rx="290" ry="166" transform="rotate(-14 930 140)"/>
+              <ellipse cx="180" cy="420" rx="70" ry="40" transform="rotate(10 180 420)"/>
+              <ellipse cx="180" cy="420" rx="130" ry="76" transform="rotate(10 180 420)"/>
+              <ellipse cx="180" cy="420" rx="200" ry="112" transform="rotate(10 180 420)"/>
+            </g>
+
+            <!-- creek -->
+            <path class="mm-water" d="M-10 360 C140 330 250 392 420 352 S720 300 880 360 S1100 410 1210 372"/>
+            <text class="mm-label mm-water-label" x="150" y="352" transform="rotate(-6 150 352)">ELK CREEK</text>
+
+            <!-- trees -->
+            <g class="mm-trees">
+              <circle cx="760" cy="90" r="5"/><circle cx="782" cy="112" r="4"/><circle cx="742" cy="118" r="4"/><circle cx="800" cy="84" r="5"/>
+              <circle cx="1040" cy="260" r="5"/><circle cx="1066" cy="286" r="4"/><circle cx="1020" cy="288" r="5"/><circle cx="1090" cy="250" r="4"/>
+              <circle cx="360" cy="110" r="5"/><circle cx="388" cy="132" r="4"/><circle cx="340" cy="140" r="4"/><circle cx="410" cy="96" r="5"/><circle cx="430" cy="126" r="4"/>
+            </g>
+
+            <!-- roads -->
+            <path class="mm-road-casing" d="M-10 262 L440 262 C520 262 560 238 640 218 L1210 200"/>
+            <path class="mm-road" d="M-10 262 L440 262 C520 262 560 238 640 218 L1210 200"/>
+            <path class="mm-road-sm" d="M560 252 L560 330"/>
+            <path class="mm-road-sm" d="M640 218 L650 150 L700 110"/>
+            <path class="mm-road-sm" d="M410 262 L410 196"/>
+            <text class="mm-label" x="40" y="250">PINE HOLLOW RD</text>
+            <text class="mm-label" x="980" y="188" transform="rotate(-1.5 980 188)">HWY 20</text>
+
+            <!-- trails -->
+            <path class="mm-trail" d="M700 110 C760 80 820 70 880 96 S960 136 940 98"/>
+            <path class="mm-trail" d="M700 110 C740 160 800 190 860 170"/>
+            <text class="mm-label" x="740" y="64">CEDAR RIDGE TRAIL</text>
+
+            <!-- trailheads -->
+            <g class="mm-th"><path d="M700 98 l9 16 h-18z"/></g>
+            <text class="mm-label mm-label-b" x="716" y="132">Cedar Ridge TH</text>
+            <g class="mm-th"><path d="M410 184 l9 16 h-18z"/></g>
+            <text class="mm-label mm-label-b" x="428" y="196">Elk Meadow TH</text>
+
+            <!-- summit -->
+            <g class="mm-summit"><path d="M930 128 l12 20 h-24z"/></g>
+            <text class="mm-label mm-label-b" x="950" y="132">Mt. Alder 3,640 ft</text>
+
+            <!-- shop pin -->
+            <g transform="translate(600 238)">
+              <circle class="mm-pulse" r="10"/>
+              <circle class="mm-pulse mm-pulse-2" r="10"/>
+              <path class="mm-pin" d="M0 0 C-14 -16 -16 -26 -16 -32 a16 16 0 1 1 32 0 C16 -26 14 -16 0 0z" transform="translate(0 -2)"/>
+              <circle r="5" cx="0" cy="-34" fill="#fff"/>
+            </g>
+            <text class="mm-label mm-shop" x="626" y="212">OUTDOOR RENTAL</text>
+
+            <!-- compass rose -->
+            <g transform="translate(1110 70)" class="mm-compass">
+              <circle r="30" fill="none"/>
+              <path d="M0 -26 L6 0 L0 26 L-6 0z"/>
+              <text y="-36" text-anchor="middle">N</text>
+            </g>
+
+            <!-- scale bar -->
+            <g transform="translate(1010 440)" class="mm-scale">
+              <path d="M0 0H140M0 -5V5M70 -3V3M140 -5V5" fill="none"/>
+              <text y="-12">0</text><text x="140" y="-12" text-anchor="end">1 km</text>
+            </g>
+          </svg>
+
+          <div class="minimap-card">
+            <p class="mm-open"><span class="dot" aria-hidden="true"></span> Open today · 9:00 – 18:00</p>
+            <h3>47 Pine Hollow Road</h3>
+            <p>Trailhead Station, OR 97000<br />(555) 010-2024</p>
+            <dl>
+              <div><dt>To Cedar Ridge TH</dt><dd>8 min drive</dd></div>
+              <div><dt>To Elk Meadow TH</dt><dd>12 min drive</dd></div>
+              <div><dt>Parking</dt><dd>Free, rear lot</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================== FOOTER =========================== -->
+  <footer class="footer">
+    <div class="section-inner footer-grid">
+      <div>
+        <p class="brand-text foot-brand">Outdoor Rental</p>
+        <p class="muted">
+          47 Pine Hollow Road<br />
+          Trailhead Station, OR 97000<br />
+          (555) 010-2024
+        </p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p class="muted">
+          Mon–Fri: 9:00 – 18:00<br />
+          Sat: 8:00 – 17:00<br />
+          Sun: 10:00 – 14:00
+        </p>
+      </div>
+      <div>
+        <h4>Rental Terms</h4>
+        <p class="muted">
+          Deposit required at pickup. Gear returned clean. Damage assessed on return.
+          Cancel free up to 48 hours before pickup.
+        </p>
+      </div>
+      <div>
+        <h4>Manage</h4>
+        <p class="muted">
+          <a href="./login.html">Admin Portal</a><br />
+          <a href="#" id="resetDemoLink">Reset demo data</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="muted">© <span id="year"></span> Outdoor Rental. Demo build, not a real shop.</p>
+    </div>
+  </footer>
+
+  <!-- =========================== RENT DRAWER =========================== -->
+  <aside class="drawer" id="rentDrawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <header class="drawer-head">
+        <h3 id="rentDrawerTitle">Reserve gear</h3>
+        <button class="icon-btn" id="rentClose" aria-label="Close">×</button>
+      </header>
+      <div class="drawer-body" id="rentDrawerBody"><!-- injected --></div>
+    </div>
+  </aside>
+
+  <!-- =========================== CART DRAWER =========================== -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <header class="drawer-head">
+        <h3>Your booking</h3>
+        <button class="icon-btn" id="cartClose" aria-label="Close">×</button>
+      </header>
+      <div class="drawer-body" id="cartBody"><!-- injected --></div>
+    </div>
+  </aside>
+
+  <!-- =========================== POST MODAL =========================== -->
+  <div class="modal" id="postModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="icon-btn modal-close" id="postClose" aria-label="Close">×</button>
+      <article class="post-reader" id="postReader"><!-- injected --></article>
+    </div>
+  </div>
+
+  <!-- =========================== TOAST =========================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/three-scene.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
